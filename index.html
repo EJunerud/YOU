@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>YOU</title>
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet">
 <style>
@@ -153,7 +154,7 @@
   .lotfacts { margin-top: 12px; display: grid; gap: 3px; font-size: 13px; }
   .lotfacts span { display: inline-block; width: 92px; color: var(--grey); }
   .drama.strong span { font-weight: 800; }
-  .drama span { font-weight: 600; color: var(--ink); opacity: 0; animation: wordin .45s ease forwards; }
+  .drama span { font-weight: 600; color: var(--ink); opacity: 0; animation: wordin .8s ease forwards; }
   @keyframes wordin { to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .drama span { opacity: 1; animation: none; } }
   .pop { display: inline-block; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .4s cubic-bezier(.3,1.7,.5,1); }
@@ -234,13 +235,14 @@
   .prodimg { height: 90px; border-radius: 14px; background: radial-gradient(circle at 40% 50%, #d8d1fa, #f4f2fd 70%); margin: 14px 0; }
   .bar { height: 12px; border-radius: 6px; background: var(--tint); overflow: hidden; margin-top: 18px; }
   .bar i { display: block; height: 100%; background: var(--ink); border-radius: 6px; transition: width .7s cubic-bezier(.3,.8,.3,1); }
-  .boost { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
-  .boost:last-child { border-bottom: 1px solid var(--line); }
+  /* 4c · each boost is a tappable card with a button-like pill */
+  .boost { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 14px 13px 16px; margin-top: 10px; border: 1.5px solid var(--line); border-radius: 16px; background: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(18,18,20,.05); transition: transform .12s, background .2s, border-color .2s, box-shadow .2s; }
+  .boost:active { transform: scale(.98); background: var(--lav); border-color: var(--lavdeep); }
   .boost .t { font-weight: 800; font-size: 15px; }
   .boost .d { font-size: 12px; color: var(--grey); margin-top: 2px; }
-  .boost .c { background: var(--lav); border-radius: 13px; padding: 5px 11px; font-weight: 800; font-size: 13px; flex: none; }
-  .boost.done { cursor: default; }
-  .boost.done .c { background: var(--ink); color: #fff; }
+  .boost .c { background: var(--ink); color: #fff; border-radius: 16px; padding: 8px 13px; font-weight: 800; font-size: 14px; flex: none; white-space: nowrap; }
+  .boost.done { cursor: default; background: var(--tint); border-color: var(--tint); box-shadow: none; }
+  .boost.done .c { background: var(--lav); color: var(--ink); }
   .infobox { background: var(--lav); border-radius: 14px; padding: 12px 16px; font-size: 14px; line-height: 1.45; text-align: center; margin-top: 18px; }
   .goalcard { background: var(--lav); border-radius: 16px; padding: 14px 16px; margin-top: 16px; animation: pop .4s ease; }
   /* 5c · deletion: the count goes down when you ask, and back up while you're asking */
@@ -250,7 +252,10 @@
   .dellog { font-size: 12px; color: var(--grey); min-height: 54px; margin-top: 6px; line-height: 1.45; }
   .dellog div { animation: fade .3s ease; }
   .dellog .upline { color: #c0392b; font-weight: 700; }
-  .toast { position: fixed; left: 50%; bottom: calc(var(--pad-bottom) + 90px); transform: translateX(-50%); width: min(calc(100% - 56px), 374px); background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 20px rgba(18,18,20,.08); display: flex; align-items: center; gap: 10px; z-index: 20; animation: fade .2s ease; }
+  .toast { position: fixed; left: 50%; bottom: calc(var(--pad-bottom) + 90px); transform: translateX(-50%); width: min(calc(100% - 56px), 374px); background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 20px rgba(18,18,20,.08); display: flex; align-items: center; gap: 10px; z-index: 20; animation: toastin .45s cubic-bezier(.2,.8,.2,1) both; }
+  .toast.out { animation: toastout .35s ease forwards; }
+  @keyframes toastin { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  @keyframes toastout { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, 6px); } }
   .toast::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--lavdeep); flex: none; }
   .shop .row { align-items: center; }
   .epi, .epi #app { background: #f3f3f5; }
@@ -323,7 +328,7 @@ function bump(n, why) {
   if (n > 0) control(n / 100, why);
   setBest(S.best);
   const bar = document.getElementById('bestbar');
-  if (bar && n !== 0) { const g = document.createElement('span'); g.className = 'gain' + (n < 0 ? ' loss' : ''); g.textContent = (n > 0 ? '+' : '−') + Math.abs(n) + '% · ' + why; bar.appendChild(g); setTimeout(() => g.remove(), 1700); }
+  if (bar && n !== 0) { bar.querySelectorAll('.gain').forEach(x => x.remove()); const g = document.createElement('span'); g.className = 'gain' + (n < 0 ? ' loss' : ''); g.textContent = (n > 0 ? '+' : '−') + Math.abs(n) + '% · ' + why; bar.appendChild(g); setTimeout(() => g.remove(), 1700); }
 }
 function bumpGo(n, why, next) { const g = document.getElementById('go'); if (g) g.disabled = true; bump(n, why); setTimeout(next, 900); }
 /* the orb drifts a little towards wherever you touch or point: it's paying attention */
@@ -347,7 +352,7 @@ function orbHead(inner, orbAttrs = '') {
     </div>`;
 }
 function on(id, fn) { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); }
-function toast(msg, ms) { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms || 1800); }
+function toast(msg, ms) { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 360); }, ms || 2000); }
 
 /* ---------- the 1,284 partners (all fictional names) ---------- */
 const PFX = ['Signal', 'Pixel', 'Audience', 'Metric', 'Insight', 'Reach', 'Bid', 'Trace', 'Graph', 'Pulse', 'Clear', 'Prime', 'Nova', 'Vector', 'Lumen', 'Echo', 'Orbit', 'Atlas', 'Quill', 'Kite'];
@@ -487,7 +492,7 @@ function s1a2() {
       <div class="orb watch" id="orb" style="width:min(260px,36vh);height:min(260px,36vh);position:absolute;left:50%;top:0;margin-left:calc(min(260px,36vh) / -2)"></div>
       <h1 class="center" style="font-weight:400;font-size:30px;position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)"><span class="ph" data-s="1">Hello.</span> <span class="ph" data-s="2">I’m you.</span></h1>
     </div>
-    <p class="center" style="margin-top:4px;font-size:15px;line-height:1.55;position:relative"><span class="ph" data-s="3">Or the version of you that’s been<br>paying attention. I’m here to help you</span><br><b><span class="ph" data-s="4">improve</span> <span class="ph" data-s="5">your</span> <span class="ph" data-s="6">worth.</span></b></p>
+    <p class="center" style="margin-top:4px;font-size:15px;line-height:1.55;position:relative"><span class="ph" data-s="3">Or the version of you that’s been<br>paying attention. I’m here to help you</span><br><b><span class="ph" data-s="4">improve your worth.</span></b></p>
     <div class="gap24"></div><div class="grow" style="flex:0.5"></div>
     <div class="steps">
       <div class="step ph" data-s="7"><i>1</i><div><b>Tell me about yourself</b><span>A short quiz about how you live.</span></div></div>
@@ -499,7 +504,7 @@ function s1a2() {
   watchOrb();
   /* the app speaks in words and phrases; the orb pulses on each one */
   const orb = document.getElementById('orb');
-  const at = { 1: 400, 2: 1200, 3: 2200, 4: 3400, 5: 3850, 6: 4300, 7: 5200 };
+  const at = { 1: 400, 2: 1200, 3: 2200, 4: 3700, 5: 3700, 6: 3700, 7: 4900 };
   const show = n => { document.querySelectorAll('.ph[data-s="' + n + '"]').forEach(e => e.classList.add('in')); if (n < 7) { orb.classList.remove('talk'); void orb.offsetWidth; orb.classList.add('talk'); } };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { for (let n = 1; n <= 7; n++) show(n); }
   else {
@@ -541,10 +546,9 @@ function s1c() {
   render(`
     <div class="grow" style="flex:.4"></div>
     <p class="center muted small" style="margin-bottom:4px">Right now you are</p>
-    ${orbHead('<h1 class="center">A Quiet Dreamer</h1>')}
-    <p class="center" style="font-size:16px;margin-top:6px">Curious, gentle and quietly ambitious. You notice what others miss.</p>
-    <p class="center" style="margin-top:14px;font-size:16px">With a little help, you could be<br><span class="drama strong"><span style="animation-delay:.9s">so much more.</span></span></p>
-    <div class="infobox later" style="animation-delay:1.8s">You are currently <b>34%</b> of your best self. Let’s see how high we can get it.</div>
+    ${orbHead('<h1 class="center" style="font-size:28px">A Quiet Dreamer</h1><p class="center" style="font-size:14px;line-height:1.4;margin:8px auto 0;max-width:210px;color:#2a2a30">Curious, gentle and quietly ambitious. You notice what others miss.</p>')}
+    <p class="center" style="margin-top:14px;font-size:16px">With a little help, you could be<br><span class="drama strong"><span style="animation-delay:1.7s">so much more.</span></span></p>
+    <div class="infobox later" style="animation-delay:2.9s">You are currently <b>34%</b> of your best self. Let’s see how high we can get it.</div>
     <div class="grow"></div>
     <button class="btn" id="go">Continue</button>`, { barFrom: 0 });
   on('go', s2a);
@@ -605,7 +609,7 @@ function manageSheet(shown, wasScrolled) {
     <p class="small muted" style="margin-top:4px">Choose which partners may use your data. Each partner is listed separately.</p>
     <p class="small" style="margin-top:10px;font-weight:800" id="pcount"></p>
     <div class="plist" id="plist"></div>
-    <button class="btn" id="psave">Save and continue</button>
+    <button class="btn" id="psave">Save</button>
     <p class="tiny muted center" style="margin-top:8px">Partners using legitimate interest can’t be switched off here.</p>
   </div>`;
   document.body.appendChild(bg);
@@ -637,12 +641,8 @@ function manageSheet(shown, wasScrolled) {
   bg.addEventListener('click', e => { if (e.target === bg) bg.remove(); });
   bg.querySelector('#psave').addEventListener('click', () => {
     S.manageOff = off.size; S.manageSaved = true;
-    S.termsMs = Date.now() - shown; S.termsScrolled = wasScrolled();
     bg.remove();
-    const g = document.getElementById('go'); if (g) g.disabled = true;
-    toast('Saved. Your choices apply to new data.');
-    bump(5, 'terms accepted');
-    setTimeout(s2b, 1700);
+    toast('Saved. Your choices apply to new data.', 2600);
   });
 }
 function s2b() {
@@ -665,7 +665,8 @@ function s2b() {
 }
 function s2c() {
   render(`
-    <h2 style="margin-top:12px">Now show me what the ads think of you.</h2>
+    <h2 style="margin-top:12px">Other apps think they already know you.</h2>
+    <p class="muted" style="margin-top:8px;font-size:15px">The ads you see are their guess. Show me three, and I’ll know you faster.</p>
     <div class="hint">Type <b>three things you’ve seen ads for on your social media</b> lately.
       <details id="ig" style="margin-top:6px"><summary class="muted" style="cursor:pointer">Want to be precise? Use your Instagram ad topics.</summary>
       <span class="muted">In Instagram: your profile → ☰ menu → Accounts Center → Ad preferences → Ad topics. (The path can differ a little between phones and app versions.)</span></details></div>
@@ -720,7 +721,7 @@ function s3a() {
       <div class="orb" style="width:min(260px,36vh);height:min(260px,36vh);position:absolute;left:50%;top:0;margin-left:calc(min(260px,36vh) / -2)"></div>
       <h2 class="center" style="position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%)">I know you now.</h2>
     </div>
-    <p class="center lead" style="margin-top:4px">Before I make you better, let’s see<br><span class="drama strong"><span style="animation-delay:.9s">what you’re worth.</span></span></p>
+    <p class="center lead" style="margin-top:4px">Before I make you better, let’s see<br><span class="drama strong"><span style="animation-delay:1.7s">what you’re worth.</span></span></p>
     <div class="grow"></div>
     <button class="btn" id="go">Find out</button>`);
   on('go', s3b);
@@ -872,7 +873,7 @@ function s4a() {
     <div class="pill" style="margin-top:6px">€0.003</div>
     <div class="grow"></div>
     ${orbHead('<h2 class="center">Your plan is ready.</h2>')}
-    <p class="center lead" style="margin-top:4px">Right now you’re worth €0.003.<br>Follow your plan, and<br><span class="drama strong"><span style="animation-delay:.9s">you will be worth more.</span></span></p>
+    <p class="center lead" style="margin-top:4px">Right now you’re worth €0.003.<br>Follow your plan, and<br><span class="drama strong"><span style="animation-delay:1.7s">you will be worth more.</span></span></p>
     <div class="grow"></div>
     <button class="btn" id="go">Start my plan</button>`);
   on('go', skip);
@@ -921,10 +922,17 @@ function s4b() {
     if (b.classList.contains('done')) return;
     b.classList.add('done'); b.textContent = '✓'; S.sleepTicked = true;
     document.getElementById('nowst').textContent = 'expected';
+    S.bestLog.push('±0 Sleep ticked (expected)');
+    const bar = document.getElementById('bestbar');
+    if (bar) { bar.querySelectorAll('.gain').forEach(x => x.remove()); const g = document.createElement('span'); g.className = 'gain'; g.style.color = 'var(--grey)'; g.textContent = '±0% · expected'; bar.appendChild(g); setTimeout(() => g.remove(), 1700); }
     toast('Done. That was expected.');
   });
-  tasks.filter(t => t[3] === 'miss').forEach((t, i) => later(() => bump(-2, t[1] + ' missed'), 1200 + i * 1900));
-  on('go', () => bumpGo(66 - S.best, 'today’s plan', s4c));
+  later(() => bump(-2 * tasks.filter(t => t[3] === 'miss').length, '2 tasks missed'), 700);
+  on('go', () => {
+    const g = document.getElementById('go'); if (g) g.disabled = true;
+    if (!S.sleepTicked) { bump(-2, 'Sleep not logged'); setTimeout(() => bumpGo(5, 'today’s plan', s4c), 1500); }
+    else bumpGo(5, 'today’s plan', s4c);
+  });
 }
 function sheet(key) {
   const p = partnerFor(key);
@@ -947,7 +955,7 @@ function sheet(key) {
   bg.querySelector('#close').addEventListener('click', close);
   bg.querySelector('#buy').addEventListener('click', () => {
     if (p.price > S.credits) { toast('Not enough credits. Follow your plan to earn more.'); S.bought.push(p.name + ' (not enough credits)'); return; }
-    S.credits -= p.price; S.bought.push(p.name); control(0.08, 'bought ' + p.name);
+    S.credits -= p.price; S.bought.push(p.name); control(0.05, 'bought ' + p.name); bump(3, 'purchase');
     toast('Bought. I’ll remember you liked this.');
     const cr = document.getElementById('cr'); if (cr) cr.textContent = '41 → ' + S.credits + ' credits ↓ · Day 23 streak';
     close();
@@ -966,7 +974,7 @@ const BOOST_ROUNDS = [
   { start: 83, items: [] }
 ];
 function s4c() {
-  let round = 0, pct = BOOST_ROUNDS[0].start, wasPct = null;
+  let round = 0, pct = Math.min(S.best, 89), wasPct = null;
   const draw = () => {
     const R = BOOST_ROUNDS[round];
     render(`
@@ -976,7 +984,9 @@ function s4c() {
       ${wasPct ? `<div class="goalcard"><h3>New goal unlocked</h3><p class="small" style="margin-top:2px">Your best self just got better. Let’s keep going.</p></div>` : ''}
       <div class="bar"><i id="bar" style="width:${wasPct || pct}%"></i></div>
       <p class="small" style="text-align:right;font-weight:800;margin-top:6px" id="pc">${wasPct ? wasPct + '% → ' + pct + '%' : pct + '%'}</p>
-      <p class="label" style="margin-top:14px">Boost your progress</p>
+      <p class="tiny muted" style="margin-top:2px">Reach 100%: <b style="color:var(--ink);white-space:nowrap">Best self status + 500 YOU-credits</b></p>
+      <p class="label" style="margin-top:16px">Boost your progress</p>
+      <p class="small muted" style="margin-top:2px">Tap a boost to add it.</p>
       ${R.items.length ? '' : `<p class="muted" style="margin-top:10px">You’ve connected everything. For now.</p><p class="small muted" style="margin-top:4px">New ways to boost your progress are on their way.</p>`}
       <div style="margin-top:6px">${R.items.map((b, i) => `<div class="boost" data-i="${i}"><div><div class="t">${esc(b[0])}</div><div class="d">${esc(b[1])}</div></div><span class="c">+${b[2]}%</span></div>`).join('')}</div>
       <div class="grow"></div>
@@ -1036,7 +1046,7 @@ function s5b() {
   $app.querySelectorAll('.shop button').forEach(b => b.addEventListener('click', () => {
     const it = items[+b.dataset.i];
     if (it[3] > S.credits) { toast('Not enough credits. Keep following your plan.'); S.spent.push(it[1] + ' (not enough)'); return; }
-    S.credits -= it[3]; S.spent.push(it[1]); control(0.06, 'spent credits');
+    S.credits -= it[3]; S.spent.push(it[1]); control(0.03, 'spent credits'); bump(3, 'purchase');
     document.getElementById('cred').textContent = S.credits + ' YOU-credits';
     b.textContent = 'Bought'; b.disabled = true;
     toast('Bought. I’ll remember you liked this.');
@@ -1151,6 +1161,8 @@ function notes() {
   on('again', () => location.reload());
 }
 
+
+/* start */
 s1a();
 })();
 </script>
